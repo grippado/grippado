@@ -3,6 +3,7 @@ import json
 import os
 import re
 import sys
+import urllib.error
 import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -61,27 +62,47 @@ def labor_city_row():
     return f"| **[labor-city](https://github.com/labor-city)** | {latest} | {activity} |"
 
 
-def build_block():
+def previous_row(previous, name):
+    prefix = f"| **[{name}]("
+    for line in previous.splitlines():
+        if line.startswith(prefix):
+            return line
+    return None
+
+
+def safe_row(previous, name, build):
+    try:
+        return build()
+    except (urllib.error.URLError, KeyError, ValueError) as error:
+        print(f"warning: {name}: {error}", file=sys.stderr)
+        row = previous_row(previous, name)
+        if row is None:
+            raise
+        return row
+
+
+def build_block(previous):
     rows = [
         "| Project | Latest | Activity |",
         "|---|---|---|",
-        release_row("flux", "grippado/flux"),
-        release_row("dumps", "grippado/dumps"),
-        violeet_row(),
-        labor_city_row(),
+        safe_row(previous, "flux", lambda: release_row("flux", "grippado/flux")),
+        safe_row(previous, "dumps", lambda: release_row("dumps", "grippado/dumps")),
+        safe_row(previous, "violeet", violeet_row),
+        safe_row(previous, "labor-city", labor_city_row),
+        "",
+        "<sub>Generated from the GitHub API by a daily workflow.</sub>",
     ]
-    stamp = datetime.now(timezone.utc).strftime("%b %d, %Y")
-    rows.append("")
-    rows.append(f"<sub>Generated from the GitHub API by a daily workflow. Last run: {stamp}.</sub>")
     return "\n".join(rows)
 
 
 def main():
     text = README.read_text()
     pattern = re.compile(re.escape(START) + r".*?" + re.escape(END), re.DOTALL)
-    if not pattern.search(text):
+    match = pattern.search(text)
+    if not match:
         sys.exit("shipping markers not found in README.md")
-    updated = pattern.sub(lambda _: f"{START}\n{build_block()}\n{END}", text)
+    block = build_block(match.group(0))
+    updated = pattern.sub(lambda _: f"{START}\n{block}\n{END}", text)
     README.write_text(updated)
 
 

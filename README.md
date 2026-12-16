@@ -23,7 +23,7 @@ Staff Software Engineer II at [Arco](https://www.arcoeducacao.com.br), on AI Pro
 | **[violeet](https://github.com/grippado/violeet)** | 5 of 6 milestones shipped, next: open-source release | [roadmap](https://grippado.github.io/violeet/) updated Nov 19, 2026 |
 | **[labor-city](https://github.com/labor-city)** | [Numora](https://labor.city/numora/play/) playable on the web | last push Dec 15, 2026 |
 
-<sub>Generated from the GitHub API by a daily workflow. Last run: Dec 16, 2026.</sub>
+<sub>Generated from the GitHub API by a daily workflow.</sub>
 <!-- shipping:end -->
 
 #### 🏗️ At work
