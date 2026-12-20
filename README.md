@@ -18,8 +18,8 @@ Staff Software Engineer II at [Arco](https://www.arcoeducacao.com.br), on AI Pro
 <!-- shipping:start -->
 | Project | Latest | Activity |
 |---|---|---|
-| **[flux](https://github.com/grippado/flux)** | [v1.64.0](https://github.com/grippado/flux/releases/tag/v1.64.0) on Dec 16, 2026 | 33 PRs merged in the last 30 days |
-| **[dumps](https://github.com/grippado/dumps)** | [v1.2.0](https://github.com/grippado/dumps/releases/tag/v1.2.0) on Nov 30, 2026 | 36 PRs merged in the last 30 days |
+| **[flux](https://github.com/grippado/flux)** | [v1.64.0](https://github.com/grippado/flux/releases/tag/v1.64.0) on Dec 16, 2026 | 31 PRs merged in the last 30 days |
+| **[dumps](https://github.com/grippado/dumps)** | [v1.3.0](https://github.com/grippado/dumps/releases/tag/v1.3.0) on Dec 19, 2026 | 37 PRs merged in the last 30 days |
 | **[violeet](https://github.com/grippado/violeet)** | 5 of 6 milestones shipped, next: open-source release | [roadmap](https://grippado.github.io/violeet/) updated Nov 19, 2026 |
 | **[labor-city](https://github.com/labor-city)** | [Numora](https://labor.city/numora/play/) playable on the web | last push Dec 15, 2026 |
 
